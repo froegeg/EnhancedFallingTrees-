@@ -48,6 +48,15 @@ sourceSets {
     }
 }
 
+// Shared compat files a target replaces with its own copy under compat/mc/<family>/
+def sourceExcludes = versionProperties.getProperty("source_excludes", "").split(",").collect { it.trim() }.findAll { it }
+if (!sourceExcludes.isEmpty()) {
+    sourceSets.main.java.exclude { FileTreeElement el ->
+        def path = el.file.absolutePath.replace('\\', '/')
+        path.contains("/compat/mc/shared/") && sourceExcludes.any { path.endsWith(it) }
+    }
+}
+
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(versionProperties.getProperty("java_toolchain_version").toInteger())
