@@ -35,7 +35,7 @@ Additionally, enjoy enhanced visual and auditory features with particle effects 
 
 ## Compatibility
 ### Versions
-- Minecraft 1.20, 1.20.6, 1.21.1, 1.21.4–1.21.11, and 26.1.2–26.2.
+- Minecraft 1.20, 1.20.6, 1.21.1, 1.21.4–1.21.11, and 26.1.2–26.2 (plus 26.3 on Fabric).
 ### Loaders
 - Fabric, Forge and NeoForge.
 ### Mods

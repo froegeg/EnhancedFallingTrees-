@@ -1,0 +1,45 @@
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "Comma-separated targets (e.g. 26.3-fabric,26.2-fabric). Leave empty to build everything."
+        required: false
+        default: "26.3-fabric"
+  push:
+    branches: [main, master]
+  pull_request:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # workflow_dispatch: use the input. push/PR: build only 26.3 Fabric to keep runs short.
+      TARGETS: ${{ github.event_name == 'workflow_dispatch' && inputs.targets || '26.3-fabric' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Build jars
+        run: ./gradlew dist --no-daemon --stacktrace ${TARGETS:+-Ptargets=$TARGETS}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EnhancedFallingTrees-${{ github.run_number }}
+          path: dist/*.jar
+          if-no-files-found: error

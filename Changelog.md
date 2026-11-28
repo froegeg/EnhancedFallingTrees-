@@ -1,3 +1,7 @@
+# Unreleased
+## New Features
+- Added Minecraft 26.3 support on Fabric.
+
 # Version 0.8.0 Changelog
 ## New Features
 - Falling trunks can damage and knock back entities, while leaves push them gently. Configure these effects in the new Physics category.
